@@ -76,7 +76,9 @@ def test_ld():
     cpu.mem[1064] = 80 # value to load 
     cpu.regs[22] = 1000 # address where array starts
     cpu.execute(0x040b3483) #ld x9, 64(x22) 
-    assert cpu.mem[9] == 80 # 1000 + 64
+    assert cpu.regs[9] == 80 # 1000 + 64
+
+
 
 def test_array_program():
     cpu = Cpu()
