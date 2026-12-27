@@ -16,9 +16,9 @@ RISC-V CPU modeled using Python.
 
 ## How it works 
 
-```decode``` - Cuts 32-bit instruction into six fields: opcode, rd, funct3, rs1, rs2, and funct7 
-```execute``` - Deocdes bit sequence, increments program counter by 4 bits, then decides function by opcode and funct3 input. 
-```run``` - Runs instructions and uses PC to pick the next one. 
+- `decode`: cuts a 32-bit instruction into six fields: opcode, rd, funct3, rs1, rs2 and funct7
+- `execute`: decodes the instruction, uses opcode, funct3 and funct7 to choose the operation, then moves the program counter forward 4 bytes, or to the branch target if a `beq` is taken
+- `run`: runs a list of instructions, using the program counter to pick the next one
 
 ## Tests
 
@@ -42,7 +42,7 @@ The expected results for the loop and array programs were checked in the [Ripes]
 ## How to run 
 1. **Access virtual environment (venv) in wsl**
 
-    ```python 3 -m venv .venv```
+    ```python3 -m venv .venv```
 
 
     ```source .venv/bin/activate``` 

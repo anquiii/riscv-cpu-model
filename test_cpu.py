@@ -1,6 +1,5 @@
 from cpu import Cpu 
 
-cpu = Cpu() 
 loop_program = [
 0x00100293,   # addi x5, x0, 1
 0x00000313,   # addi x6, x0, 0
@@ -30,7 +29,7 @@ def test_sub():
     cpu = Cpu() 
     cpu.regs[5] = 5 
     cpu.regs[6] = 7 
-    cpu.execute(0x405303b3) # sub x7, x5, x6 
+    cpu.execute(0x405303b3) # sub x7, x6, x5 
     assert cpu.regs[7] == 2 
 
 def test_and(): 
@@ -47,7 +46,7 @@ def test_or():
     cpu.execute(0x0062e3b3	) # or x7, x5, x6 
     assert cpu.regs[7] == 7
 
-def test_addi_negatve(): 
+def test_addi_negative(): 
     cpu = Cpu() 
     cpu.regs[7] = 12 
     cpu.execute(0xffe38e13)
@@ -61,7 +60,8 @@ def test_loop_program():
 
 
 def test_x0_stays_zero(): 
-    cpu.execute(0x0050013) 
+    cpu = Cpu()
+    cpu.execute(0x00500013) 
     assert cpu.regs[0] == 0
 
 def test_sd(): 
@@ -76,7 +76,7 @@ def test_ld():
     cpu.mem[1064] = 80 # value to load 
     cpu.regs[22] = 1000 # address where array starts
     cpu.execute(0x040b3483) #ld x9, 64(x22) 
-    assert cpu.mem[1064] == 80 # 1000 + 64
+    assert cpu.mem[9] == 80 # 1000 + 64
 
 def test_array_program():
     cpu = Cpu()

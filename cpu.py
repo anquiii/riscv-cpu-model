@@ -90,21 +90,5 @@ class Cpu:
             word = program[self.pc // 4]
             self.execute(word)
 
-# Testing Region
-
-loop_program = [
-    0x00100293,   # addi x5, x0, 1
-    0x00000313,   # addi x6, x0, 0
-    0x00600393,   # addi x7, x0, 6
-    0x00728863,   # loop: beq x5, x7, done
-    0x00530333,   # add x6, x6, x5
-    0x00128293,   # addi x5, x5, 1
-    0xfe630ae3,   # beq x6, x6, loop
-    0x00030513,   # done: addi x10, x6, 0
-]
-
-cpu = Cpu()
-cpu.run(loop_program)
-print(cpu.regs[10])
 
 
