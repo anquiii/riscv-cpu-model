@@ -77,8 +77,13 @@ class Cpu:
                     next_pc = self.pc + imm 
             else: 
                 raise ValueError(f"unkown branch instruction: {word:#010x}")
-            
+
+        else:
+            raise ValueError(f"unknown opcode: {word: #010x}")
+        
         self.pc = next_pc
+        self.regs[0] = 0 
+
 
     def run(self, program): 
         while self.pc // 4 < len(program): 
